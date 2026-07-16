@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anenfood",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-07-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // 식당 이미지 등 정적 자산 저장소 (schema.ts restaurants.imageKey — 4.7, 12.2)
+  "r2_buckets": [
+    {
+      "binding": "IMAGES",
+      "bucket_name": "anenfood-images"
+    }
+  ],
+  // T+1 자동결제(billing) 및 D-14/D-7 추천 알림 배치용 (4.2, 7.3)
+  "triggers": {
+    "crons": []
+  },
+  "vars": {
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
